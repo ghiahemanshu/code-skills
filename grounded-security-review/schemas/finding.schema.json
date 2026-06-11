@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SecurityFinding",
+  "description": "A candidate finding emitted by a finder agent (Phase 3).",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "description": "short stable id, e.g. idor-exports-list" },
+    "title": { "type": "string" },
+    "dimension": {
+      "type": "string",
+      "enum": ["auth", "idor", "database", "business_logic", "upload", "injection", "frontend", "config", "dependency", "logging", "background_job", "ai", "other"]
+    },
+    "severity_candidate": { "type": "string", "enum": ["critical", "high", "medium", "low", "info"] },
+    "file": { "type": "string" },
+    "line": { "type": "integer" },
+    "affected_entrypoint": { "type": "string", "description": "route/function/job if applicable" },
+    "evidence": { "type": "string", "description": "short code-grounded evidence (<=5 lines)" },
+    "exploit_path": { "type": "string", "description": "entrypoint -> validation gap -> sink/effect" },
+    "preconditions": { "type": "string", "description": "attacker role/access needed" },
+    "impact": { "type": "string" },
+    "dedup_key": { "type": "string", "description": "component_or_file::vulnerability_class" },
+    "needs_live_check": { "type": "boolean" },
+    "confidence": { "type": "string", "enum": ["high", "medium", "low"], "description": "finder self-rated confidence in the candidate; NOT the final status" }
+  },
+  "required": ["id", "title", "dimension", "severity_candidate", "file", "line", "evidence", "exploit_path", "preconditions", "impact", "dedup_key", "needs_live_check", "confidence"]
+}

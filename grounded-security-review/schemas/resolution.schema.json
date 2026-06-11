@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ResolvedFinding",
+  "description": "The deterministic resolution of a finding from its three lens votes (Phase 6). Status and severity are a pure function of the votes.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "finding_id": { "type": "string" },
+    "status": { "type": "string", "enum": ["confirmed", "needs-info", "refuted", "unverified-candidate"] },
+    "final_severity": { "type": "string", "enum": ["critical", "high", "medium", "low", "info"] },
+    "exploitability_vote": { "type": "string", "enum": ["critical", "high", "medium", "low", "info"] },
+    "live_state_vote": { "type": "string", "enum": ["critical", "high", "medium", "low", "info"] },
+    "severity_vote": { "type": "string", "enum": ["critical", "high", "medium", "low", "info"] },
+    "resolution_reason": { "type": "string" }
+  },
+  "required": ["finding_id", "status", "final_severity", "resolution_reason"]
+}

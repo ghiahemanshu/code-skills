@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VerifierVerdict",
+  "description": "One lens's adversarial verdict on a finding (Phase 5). Each lens tries to REFUTE the finding; supports_finding=true only if refutation fails.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "finding_id": { "type": "string" },
+    "lens": { "type": "string", "enum": ["exploitability", "live_state", "severity"] },
+    "supports_finding": { "type": "boolean" },
+    "live_state": {
+      "type": "string",
+      "enum": ["true_in_prod", "not_in_prod", "unverified", "n/a"],
+      "description": "required for the live_state lens; 'n/a' for the other two lenses"
+    },
+    "severity_vote": { "type": "string", "enum": ["critical", "high", "medium", "low", "info"] },
+    "reason": { "type": "string", "description": "short evidence-backed rationale" }
+  },
+  "required": ["finding_id", "lens", "supports_finding", "severity_vote", "reason"]
+}

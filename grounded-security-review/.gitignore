@@ -1,0 +1,9 @@
+# Review outputs contain LIVE production data + your unpatched findings — never commit them.
+.review/
+ground_truth.md
+security_report.md
+refuted_seeds.md
+
+__pycache__/
+*.pyc
+.DS_Store
