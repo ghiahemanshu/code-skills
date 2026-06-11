@@ -1,10 +1,10 @@
 # AGENTS.md — Grounded Security Review
 
-When asked to perform a security review/audit of this (or a target) codebase, follow the method in `PROMPT.md` in this directory. Read it fully first; it defines phases 0-9, the JSON schemas, the severity rubric, and a deterministic resolution procedure.
+When asked to perform a security review/audit of this (or a target) codebase, follow the method in `references/method.md` in this directory. Read it fully first; it defines phases 0-9, the output schemas, the severity rubric, and a deterministic resolution procedure.
 
-## Execution notes for a single-agent runner (e.g., Codex)
+## Execution notes for a single-agent runner
 
-You likely run in one context without true parallel sub-agents. That's fine — simulate the fan-out sequentially, but preserve the discipline that makes the method work:
+If you run in one context without true parallel sub-agents, simulate the fan-out sequentially, but preserve the discipline that makes the method work:
 
 1. **Phase 0 first.** Capture ground truth via shell (git status/log, deployed commit, and — if you have read-only live access — env flags, DB row-security, headers, ports, dependency audit). Write it to `ground_truth.md`. Keep a `refuted_seeds` list. Re-state the ground-truth snapshot at the top of your reasoning for **every** dimension and every verification — do not rely on it "still being in context."
 

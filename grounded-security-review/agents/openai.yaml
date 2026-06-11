@@ -1,0 +1,7 @@
+interface:
+  display_name: "Grounded Security Review"
+  short_description: "Evidence-backed security reviews"
+  default_prompt: "Use $grounded-security-review to perform a read-only, evidence-backed security review of this repository."
+
+policy:
+  allow_implicit_invocation: true

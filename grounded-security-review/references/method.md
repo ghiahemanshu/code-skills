@@ -616,7 +616,7 @@ This strategy is:
 
 ## Appendix - Worked Example (one finding, all phases)
 
-Fictional target: **"Acme Invoicing"** — FastAPI + Postgres (Row-Level Security), multi-tenant SaaS. This shows one finding flowing end to end; see `examples/worked-example.md` in the repo for a richer multi-finding run (one confirmed, one refuted, one needs-info).
+Fictional target: **"Acme Invoicing"** — FastAPI + Postgres (Row-Level Security), multi-tenant SaaS. This shows one finding flowing end to end; see `references/worked-example.md` in the repo for a richer multi-finding run (one confirmed, one refuted, one needs-info).
 
 **Phase 0 — ground-truth snapshot (excerpt that gets prefixed to every prompt):**
 
